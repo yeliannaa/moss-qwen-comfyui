@@ -1,0 +1,1617 @@
+{
+  "last_node_id": 226,
+  "last_link_id": 50,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        20,
+        70
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3,
+            18
+          ]
+        }
+      ],
+      "title": "Qwen 微调模型（仅第二步）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        240
+      ],
+      "size": [
+        360,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Qwen 微调文本编码器",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        420
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            15,
+            22
+          ]
+        }
+      ],
+      "title": "Qwen 微调 VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ]
+    },
+    {
+      "id": 20,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        70,
+        730
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "文生图画幅（宽、高可改）",
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1504,
+        1
+      ]
+    },
+    {
+      "id": 36,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        430,
+        110
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": null
+        }
+      ],
+      "title": "Qwen 微调可选 Fix1（默认关闭）",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "qwen-image-2.1-fix-1.0-comfy.safetensors",
+        1.0
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        460,
+        690
+      ],
+      "size": [
+        660,
+        350
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "title": "① MOSS 文生图：填写画面描述",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "amiya (arknights), upper body portrait, sitting indoors by a window, warm sunlight, anime illustration, fully clothed"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [
+        1300,
+        700
+      ],
+      "size": [
+        350,
+        330
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 36
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 29
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 30
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "MOSS 采样：种子、步数、CFG",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        43,
+        "randomize",
+        25,
+        2.5,
+        "er_sde",
+        "simple",
+        1.0
+      ]
+    },
+    {
+      "id": 7,
+      "type": "VAEDecode",
+      "pos": [
+        1750,
+        840
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "解码图像",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "SaveImage",
+      "pos": [
+        2080,
+        730
+      ],
+      "size": [
+        430,
+        420
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [],
+      "title": "底图结果（自动接入下一步）",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "MOSS_底图"
+      ]
+    },
+    {
+      "id": 141,
+      "type": "LoadImageOutput",
+      "pos": [
+        60,
+        1520
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "主图：可上传／自动接续上一轮",
+      "properties": {
+        "Node name for S&R": "LoadImageOutput"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ]
+    },
+    {
+      "id": 104,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+        480,
+        1940
+      ],
+      "size": [
+        680,
+        690
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        },
+        {
+          "name": "images.image_1",
+          "type": "IMAGE",
+          "link": 16,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 15
+        },
+        {
+          "name": "images.image_2",
+          "type": "IMAGE",
+          "link": 24,
+          "shape": 7
+        },
+        {
+          "name": "images.image_3",
+          "type": "IMAGE",
+          "link": 25,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            19
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "② 修改要求（图1主图；参考编号见面板）",
+      "properties": {
+        "Node name for S&R": "TextEncodeQwenImage21"
+      },
+      "widgets_values": [
+        "把领口蝴蝶结改成红色，保持角色特征和背景。",
+        "",
+        1024
+      ]
+    },
+    {
+      "id": 106,
+      "type": "KSampler",
+      "pos": [
+        1230,
+        1980
+      ],
+      "size": [
+        360,
+        350
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 18
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 20
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 19
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "③ 采样：种子与步数",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        43,
+        "fixed",
+        40,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ]
+    },
+    {
+      "id": 107,
+      "type": "VAEDecode",
+      "pos": [
+        1680,
+        2270
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 21
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "解码图像",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 108,
+      "type": "SaveImage",
+      "pos": [
+        2050,
+        1970
+      ],
+      "size": [
+        430,
+        420
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [],
+      "title": "微调结果（自动用于下一轮）",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Qwen_微调"
+      ]
+    },
+    {
+      "id": 142,
+      "type": "LoadImage",
+      "pos": [
+        60,
+        1950
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "可选参考A（上传后在面板勾选）",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "Qwen_edit_example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 143,
+      "type": "LoadImage",
+      "pos": [
+        60,
+        2380
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "可选参考B（上传后在面板勾选）",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "Qwen_edit_example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 202,
+      "type": "CLIPTextEncode",
+      "pos": [
+        480,
+        1080
+      ],
+      "size": [
+        660,
+        230
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "title": "MOSS 负面提示词",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "nsfw, explicit, suggestive, revealing clothing"
+      ]
+    },
+    {
+      "id": 210,
+      "type": "UNETLoader",
+      "pos": [
+        1150,
+        60
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "title": "MOSS 文生图模型",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "moss_image_sft_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 211,
+      "type": "CLIPLoader",
+      "pos": [
+        690,
+        60
+      ],
+      "size": [
+        360,
+        120
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            37,
+            38,
+            49,
+            50
+          ]
+        }
+      ],
+      "title": "MOSS 文本编码器",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3.5_9b_int8_convrot.safetensors",
+        "moss_image",
+        "default"
+      ]
+    },
+    {
+      "id": 212,
+      "type": "VAELoader",
+      "pos": [
+        690,
+        250
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            39,
+            41,
+            47
+          ]
+        }
+      ],
+      "title": "MOSS 图像解码器",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ]
+    },
+    {
+      "id": 213,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1150,
+        210
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "title": "画风：鬼针草（强度 0 为关闭）",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "chenbin_style_v2_blush_1500step_rank32.safetensors",
+        0.5
+      ]
+    },
+    {
+      "id": 214,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1150,
+        340
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "title": "画风：Alba（强度 0 为关闭）",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "FFF_MOSS-Alba-style-v1.safetensors",
+        0.5
+      ]
+    },
+    {
+      "id": 215,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1150,
+        470
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "title": "细节：Detail（强度 0 为关闭）",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "moss_context_detail_sft_v1.safetensors",
+        0.4
+      ]
+    },
+    {
+      "id": 216,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1150,
+        600
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            36,
+            43
+          ]
+        }
+      ],
+      "title": "角色 LoRA：先选模型，强度 0 为关闭",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "祀-MOSS-Qiyuanbeisheng.safetensors",
+        0.0
+      ]
+    },
+    {
+      "id": 220,
+      "type": "LoadImageOutput",
+      "pos": [
+        2760,
+        60
+      ],
+      "size": [
+        360,
+        400
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            40
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "③ img2img 底图（选一张成品）",
+      "properties": {
+        "Node name for S&R": "LoadImageOutput"
+      },
+      "widgets_values": [
+        "MOSS_底图_00054_.png [output]",
+        "image"
+      ]
+    },
+    {
+      "id": 221,
+      "type": "VAEEncode",
+      "pos": [
+        3090,
+        140
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 40
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "title": "img2img VAE 编码",
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      }
+    },
+    {
+      "id": 222,
+      "type": "KSampler",
+      "pos": [
+        3340,
+        60
+      ],
+      "size": [
+        350,
+        330
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 43
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 44
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 45
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "title": "④ img2img 采样（denoise 0.45）",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        983194552044601,
+        "fixed",
+        30,
+        3.0,
+        "er_sde",
+        "simple",
+        0.45
+      ]
+    },
+    {
+      "id": 223,
+      "type": "VAEDecode",
+      "pos": [
+        3340,
+        440
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 46
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            48
+          ]
+        }
+      ],
+      "title": "img2img 解码",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 224,
+      "type": "SaveImage",
+      "pos": [
+        3660,
+        440
+      ],
+      "size": [
+        430,
+        420
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 48
+        }
+      ],
+      "outputs": [],
+      "title": "img2img 结果",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "MOSS_img2img"
+      ]
+    },
+    {
+      "id": 225,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2760,
+        520
+      ],
+      "size": [
+        510,
+        260
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "title": "⑤ img2img 独立正向提示词",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "amiya (arknights), upper body portrait, sitting indoors by a window, warm sunlight, anime illustration, fully clothed"
+      ]
+    },
+    {
+      "id": 226,
+      "type": "CLIPTextEncode",
+      "pos": [
+        2760,
+        830
+      ],
+      "size": [
+        510,
+        230
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "title": "⑥ img2img 独立负向提示词",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "nsfw, explicit, suggestive, revealing clothing"
+      ]
+    }
+  ],
+  "links": [
+    [
+      3,
+      1,
+      0,
+      36,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      20,
+      0,
+      6,
+      3,
+      "LATENT"
+    ],
+    [
+      11,
+      6,
+      0,
+      7,
+      0,
+      "LATENT"
+    ],
+    [
+      13,
+      7,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      2,
+      0,
+      104,
+      0,
+      "CLIP"
+    ],
+    [
+      15,
+      3,
+      0,
+      104,
+      2,
+      "VAE"
+    ],
+    [
+      16,
+      141,
+      0,
+      104,
+      1,
+      "IMAGE"
+    ],
+    [
+      17,
+      104,
+      2,
+      106,
+      3,
+      "LATENT"
+    ],
+    [
+      18,
+      1,
+      0,
+      106,
+      0,
+      "MODEL"
+    ],
+    [
+      19,
+      104,
+      1,
+      106,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      20,
+      104,
+      0,
+      106,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      106,
+      0,
+      107,
+      0,
+      "LATENT"
+    ],
+    [
+      22,
+      3,
+      0,
+      107,
+      1,
+      "VAE"
+    ],
+    [
+      23,
+      107,
+      0,
+      108,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      142,
+      0,
+      104,
+      3,
+      "IMAGE"
+    ],
+    [
+      25,
+      143,
+      0,
+      104,
+      4,
+      "IMAGE"
+    ],
+    [
+      29,
+      4,
+      0,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      202,
+      0,
+      6,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      32,
+      210,
+      0,
+      213,
+      0,
+      "MODEL"
+    ],
+    [
+      33,
+      213,
+      0,
+      214,
+      0,
+      "MODEL"
+    ],
+    [
+      34,
+      214,
+      0,
+      215,
+      0,
+      "MODEL"
+    ],
+    [
+      35,
+      215,
+      0,
+      216,
+      0,
+      "MODEL"
+    ],
+    [
+      36,
+      216,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      37,
+      211,
+      0,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      38,
+      211,
+      0,
+      202,
+      0,
+      "CLIP"
+    ],
+    [
+      39,
+      212,
+      0,
+      7,
+      1,
+      "VAE"
+    ],
+    [
+      40,
+      220,
+      0,
+      221,
+      0,
+      "IMAGE"
+    ],
+    [
+      41,
+      212,
+      0,
+      221,
+      1,
+      "VAE"
+    ],
+    [
+      42,
+      221,
+      0,
+      222,
+      3,
+      "LATENT"
+    ],
+    [
+      43,
+      216,
+      0,
+      222,
+      0,
+      "MODEL"
+    ],
+    [
+      44,
+      225,
+      0,
+      222,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      45,
+      226,
+      0,
+      222,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      46,
+      222,
+      0,
+      223,
+      0,
+      "LATENT"
+    ],
+    [
+      47,
+      212,
+      0,
+      223,
+      1,
+      "VAE"
+    ],
+    [
+      48,
+      223,
+      0,
+      224,
+      0,
+      "IMAGE"
+    ],
+    [
+      49,
+      211,
+      0,
+      225,
+      0,
+      "CLIP"
+    ],
+    [
+      50,
+      211,
+      0,
+      226,
+      0,
+      "CLIP"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "模型：左侧 Qwen 微调，右侧 MOSS 文生图",
+      "bounding": [
+        -40,
+        -30,
+        2000,
+        590
+      ],
+      "color": "#4b627d",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "第一步：MOSS 文生图 → 自动送入 Qwen 微调",
+      "bounding": [
+        -40,
+        590,
+        2600,
+        800
+      ],
+      "color": "#3f789e",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "第二步：微调 / 图生图（可添加参考）→ 自动接入下一轮",
+      "bounding": [
+        -40,
+        1390,
+        2600,
+        1500
+      ],
+      "color": "#557c65",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "可选分支：img2img 保构图微调（denoise 0.4~0.5，其余线路不受影响）",
+      "bounding": [
+        2720,
+        -30,
+        1420,
+        1150
+      ],
+      "color": "#7d4b62",
+      "font_size": 26,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "qwen_combined_version": 1,
+    "ds": {
+      "scale": 0.5,
+      "offset": [
+        60,
+        60
+      ]
+    },
+    "qwen_multi_version": 1,
+    "moss_qwen_combined_version": 1,
+    "moss_img2img_version": 1
+  },
+  "version": 0.4
+}

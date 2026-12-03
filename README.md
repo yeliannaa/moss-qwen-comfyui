@@ -41,4 +41,8 @@
 - **Qwen Fix1**：按模型清单另装，在微调面板手动开启。它属于 Qwen 分支。
 - **提示词辅助**：画布保留粘贴、预览及填入指定分支的功能。提示词结构见 [示例](docs/prompts.md)。
 
-[工作流 JSON](workflows/) · [给部署代理的任务说明](AGENT_HANDOFF.md) · [验证方式](docs/verify.md) · [第三方来源](THIRD_PARTY.md)
+## 原始工作流
+
+[两份原始 JSON](workflows/original/) 保留了当时保存的节点、参数、提示词、LoRA 选择和图片引用。要试原配方，先按上文准备所需 LoRA 并启动管理器，再把原始 JSON 拖入画布。图片引用需要在新电脑上重新选择。安装器打开的是 [通用模板](workflows/)，只需六份核心权重即可开始。
+
+[给部署代理的任务说明](AGENT_HANDOFF.md) · [验证方式](docs/verify.md) · [第三方来源](THIRD_PARTY.md)
