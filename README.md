@@ -8,6 +8,14 @@
 | MOSS 图生图 | 上传或选择一张底图，填写独立的正向和负向提示词 | 可选原尺寸、75% 或 50%。完成后按面板按钮将结果用于下一轮 |
 | Qwen 微调 | 底图与编辑指令，可选参考 A、参考 B | 完成后可继续编辑，也可在底图节点选回较早版本 |
 
+## 成图示例
+
+| 山间野餐 | 复古室内 | 水墨湖面 |
+| --- | --- | --- |
+| [![山间野餐](docs/gallery/01-mountain-picnic.webp)](docs/gallery/01-mountain-picnic.webp) | [![复古室内的伏桌人物](docs/gallery/03-retro-room-rest.webp)](docs/gallery/03-retro-room-rest.webp) | [![水墨湖面的人物构图](docs/gallery/07-ink-lake-v3.webp)](docs/gallery/07-ink-lake-v3.webp) |
+
+[查看全部 8 张成图](docs/gallery/README.md)
+
 ## 从零安装
 
 1. 准备 Windows x64、支持 CUDA 13.0 的 NVIDIA 显卡驱动，以及普通版 **64 位 CPython 3.13**。原工作流使用过 RTX 4060 8 GB。启动需同时有 **8 GiB 可用物理内存和 8 GiB 系统提交余量**。六份核心模型约 30.5 GiB，建议预留 45 GiB 以上磁盘空间，并给系统下载缓存留空间。[Python 下载](https://www.python.org/downloads/windows/) · [CUDA 兼容性](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)
