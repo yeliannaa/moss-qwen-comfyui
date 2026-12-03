@@ -5,10 +5,11 @@ from pathlib import Path
 import socket
 import sys
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import filedialog, messagebox
 import webbrowser
 
 HERE = Path(__file__).resolve().parent
+PROMPT_HELPER = HERE / '提示词助手' / 'PromptForge-离线.html'
 OLD_GUI = HERE.parent / 'ComfyUI可视化工作流'
 spec = importlib.util.spec_from_file_location('moss_reused_launcher', OLD_GUI / '启动器.py')
 base = importlib.util.module_from_spec(spec)
@@ -92,6 +93,8 @@ class App(base.App):
         tk.Button(row, text='打开工作流文件夹', command=lambda: os.startfile(HERE), width=18).pack(side='left', padx=5)
         tk.Button(row, text='打开输出文件夹', command=self.open_output, width=18).pack(side='left', padx=5)
         tk.Button(row, text='选择保存位置', command=self.choose_output, width=18).pack(side='left', padx=5)
+        tk.Button(self.root, text='打开离线提示词助手',
+                  command=self.open_prompt_helper, width=36).pack(pady=(0, 8))
         tk.Label(self.root, textvariable=self.output_display, wraplength=650, justify='left', fg='#555').pack(pady=(0, 8))
         tk.Label(self.root, text='保留本窗口直至用完；关闭窗口会停止本实例。', fg='#555').pack()
         # The inherited safe cleanup code controls this widget's state.
@@ -99,6 +102,26 @@ class App(base.App):
                                                    variable=self.low_memory, state='disabled')
         self.low_memory_checkbox.pack(pady=(4, 0))
         self.root.protocol('WM_DELETE_WINDOW', self.close)
+
+    def open_prompt_helper(self):
+        helper = PROMPT_HELPER
+        if not helper.is_file():
+            selected = filedialog.askopenfilename(
+                parent=self.root, title='选择你已有的离线提示词助手 HTML',
+                filetypes=[('HTML 文件', '*.html *.htm')],
+            )
+            if not selected:
+                return
+            helper = Path(selected)
+        if helper.suffix.lower() not in {'.html', '.htm'} or not helper.is_file():
+            messagebox.showerror('打开失败', '请选择本机已有的 HTML 文件。', parent=self.root)
+            return
+        try:
+            opened = webbrowser.open_new_tab(helper.resolve(strict=True).as_uri())
+        except (OSError, webbrowser.Error):
+            opened = False
+        if not opened:
+            messagebox.showerror('打开失败', '请在文件资源管理器中打开该 HTML。', parent=self.root)
 
     def start(self, workflow=None):
         if not (self.child and self.child.poll() is None):

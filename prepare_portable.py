@@ -23,6 +23,7 @@ APP_FILES = {
           'workflow_memory.py', 'workflow_templates.py', 'workflow_handoff.py',
           'workflow_handoff.js', 'workflow_fix1.js', 'workflow_wai_style.js',
           'pose_reference_helper.js', 'moss_optional_loras.js'),
+    GUI / '提示词助手': ('PromptForge-离线.html',),
     BASE_GUI: ('启动器.py', 'wai_qwen_guard.py', 'wai_qwen_watchdog.py', 'workflow_memory.py',
                'low_memory_mode.py'),
     Path('shared-lease'): ('resource_lease.py',),

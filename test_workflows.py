@@ -42,6 +42,8 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(portable.prepare(ROOT, target), target)
             self.assertTrue((target / 'Start-MOSS.cmd').is_file())
             self.assertTrue((target / portable.COMFY_ROOT / 'main.py').is_file())
+            helper = portable.GUI / '提示词助手' / 'PromptForge-离线.html'
+            self.assertEqual((target / helper).read_bytes(), (ROOT / 'src' / helper).read_bytes())
             self.assertEqual(list((target / 'models' / 'loras').iterdir()), [])
             state = json.loads((target / 'install-layout.json').read_text(encoding='utf-8'))
             self.assertFalse(state['style'])

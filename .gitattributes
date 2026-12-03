@@ -2,3 +2,4 @@
 *.cmd text eol=crlf
 *.zip binary
 workflows/original/*.json -text
+PromptForge-离线.html -text
