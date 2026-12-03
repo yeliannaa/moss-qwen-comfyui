@@ -958,8 +958,8 @@ app.registerExtension({
         early.clear();
       }
     }
-    button('① 生成底图', () => run('8'), true);
-    button('② 开始微调', () => run('108'), true);
+    button('① 生成底图', () => run('8'), true).dataset.mossTextRun = '1';
+    button('② 开始微调', () => run('108'), true).dataset.qwenEditRun = '1';
     const runImg2imgButton = button('③ MOSS 图生图', () => run('224'), true);
     runImg2imgButton.dataset.mossImg2ImgRun = '1';
     const focusImg2imgButton = button('定位图生图', () => focusStage(225));
@@ -996,7 +996,7 @@ app.registerExtension({
       }
       confirmed = {graph:app.graph, value};
       say('已使用所选底图：' + value + '。填写微调要求后可开始微调。');
-    });
+    }).dataset.qwenBaseConfirm = '1';
     button('释放模型内存', async () => {
       if (pending || capturing || scaleAdmissionPending) { say('请先等待当前任务或缩放检查结束，再释放模型内存。'); return; }
       try {
