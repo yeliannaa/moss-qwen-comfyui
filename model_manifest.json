@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scope": "Core model files have official source sizes and SHA-256. Reproducing the optional style profile requires locally obtaining and verifying the exact three adapters.",
+  "models": [
+    {
+      "role": "MOSS SFT INT8 diffusion model",
+      "filename": "moss_image_sft_int8_convrot.safetensors",
+      "target_subdir": "diffusion_models",
+      "requirement": "core",
+      "local_size_bytes": 5413698958,
+      "official_source_sha256": "b4d1475bc7eeffd7b809e82ea13a1fba1fb85c4e18365af3813722faa5c0fe4f",
+      "source_page": "https://huggingface.co/Comfy-Org/MOSS-Image/blob/main/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "download_url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "license_note": "MOSS-Image-SFT model card: Apache-2.0; verify the exact distributor and terms."
+    },
+    {
+      "role": "MOSS text encoder",
+      "filename": "qwen3.5_9b_int8_convrot.safetensors",
+      "target_subdir": "text_encoders",
+      "requirement": "core",
+      "local_size_bytes": 9748121532,
+      "official_source_sha256": "32e3787472f708fa5f83624acbf5ef23f7fc89c439e05065ea57cfe5a97f025a",
+      "source_page": "https://huggingface.co/Comfy-Org/MOSS-Image/blob/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "download_url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "license_note": "Consult model/distributor terms separately; do not infer component license from another model."
+    },
+    {
+      "role": "MOSS VAE",
+      "filename": "flux2-vae.safetensors",
+      "target_subdir": "vae",
+      "requirement": "core",
+      "local_size_bytes": 336211292,
+      "official_source_sha256": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3",
+      "source_page": "https://huggingface.co/Comfy-Org/MOSS-Image/blob/main/vae/flux2-vae.safetensors",
+      "download_url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae.safetensors",
+      "license_note": "Consult the VAE's actual distributor and upstream license."
+    },
+    {
+      "role": "Qwen Image 2.1 INT8 diffusion model",
+      "filename": "qwen_image_2.1_int8_convrot.safetensors",
+      "target_subdir": "diffusion_models",
+      "requirement": "core",
+      "local_size_bytes": 7256783064,
+      "official_source_sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+      "source_page": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+      "download_url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+      "license_note": "Qwen Research License; read https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE before use or redistribution."
+    },
+    {
+      "role": "Qwen Image 2.1 text encoder",
+      "filename": "qwen3vl_8b_int8_convrot.safetensors",
+      "target_subdir": "text_encoders",
+      "requirement": "core",
+      "local_size_bytes": 9350798360,
+      "official_source_sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+      "source_page": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+      "download_url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+      "license_note": "Consult the encoder's own model card and distributor terms."
+    },
+    {
+      "role": "Qwen Image 2.1 VAE",
+      "filename": "qwen_image_2.1_vae_bf16.safetensors",
+      "target_subdir": "vae",
+      "requirement": "core",
+      "local_size_bytes": 675509688,
+      "official_source_sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+      "source_page": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+      "download_url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+      "license_note": "Qwen Research License; consult upstream terms for the exact component."
+    },
+    {
+      "role": "Default MOSS style LoRA: Chenbin",
+      "filename": "chenbin_style_v2_blush_1500step_rank32.safetensors",
+      "target_subdir": "loras",
+      "requirement": "style_profile",
+      "local_size_bytes": 148697632,
+      "local_sha256": "d72814124f9a517256bcbb8a377d22bcc97722d045172d219bd146ed00dfbfbe",
+      "source_page": "https://huggingface.co/lantianws666/moss-chenbin-style",
+      "download_url": null,
+      "license_note": "Repository metadata and card text contain differing commercial-use indications; consult the author and original terms before redistribution."
+    },
+    {
+      "role": "Default MOSS style LoRA: Alba v1",
+      "filename": "FFF_MOSS-Alba-style-v1.safetensors",
+      "target_subdir": "loras",
+      "requirement": "style_profile",
+      "local_size_bytes": 74406432,
+      "local_sha256": "4e54872c45dcb4025777cd5def4dba269739e53a388f881f7b2662b219ca9a08",
+      "source_page": "https://huggingface.co/flyfront/FFF_MOSS-Alba",
+      "download_url": "https://huggingface.co/flyfront/FFF_MOSS-Alba/resolve/main/FFF_MOSS-Alba-style-v1.safetensors",
+      "license_note": "Author repository states Apache-2.0; review model card and license."
+    },
+    {
+      "role": "Default MOSS detail LoRA",
+      "filename": "moss_context_detail_sft_v1.safetensors",
+      "target_subdir": "loras",
+      "requirement": "style_profile",
+      "local_size_bytes": 9372136,
+      "local_sha256": "d50d8d89328d5a7ea59fcd3de959a32503268fba3bb02af041f36035095a5a7d",
+      "source_page": "https://civitai.com/models/3007815?modelVersionId=3429070",
+      "download_url": null,
+      "license_note": "Candidate community page only; exact source file name, byte identity, availability and license not independently verified. Do not automatically download or rename without verifying SHA-256 and author terms."
+    },
+    {
+      "role": "Optional Qwen Fix1, disabled by default",
+      "filename": "qwen-image-2.1-fix-1.0-comfy.safetensors",
+      "target_subdir": "loras",
+      "requirement": "optional_referenced",
+      "local_size_bytes": 111612000,
+      "local_sha256": "e4a369158b957aee3a8316d94dbe00c98f7d648ef3d1926ccf7283915b6db60c",
+      "source_page": "https://huggingface.co/e-n-v-y/Qwen-Image-2.1-Fix/blob/main/qwen-image-2.1-fix-1.0-comfy.safetensors",
+      "download_url": "https://huggingface.co/e-n-v-y/Qwen-Image-2.1-Fix/resolve/main/qwen-image-2.1-fix-1.0-comfy.safetensors",
+      "license_note": "Check author license; do not claim the option functions when its file is absent."
+    }
+  ]
+}
